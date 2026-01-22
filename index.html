@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billy Bevans | Commissioner Precinct 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a1628;
+            color: #ffffff;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: #1a2a3a;
+            padding: 14px 24px;
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .menu-btn {
+            background: none; border: none; cursor: pointer;
+            padding: 8px;
+            display: flex; flex-direction: column; gap: 5px;
+        }
+        .menu-btn span { display: block; width: 24px; height: 2px; background: #fff; }
+        .logo {
+            display: flex; align-items: baseline; gap: 10px;
+            position: absolute; left: 50%; transform: translateX(-50%);
+        }
+        .logo-the {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 15px; font-style: italic;
+        }
+        .logo-name {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 20px; font-weight: 700;
+            letter-spacing: 4px; text-transform: uppercase;
+        }
+        .search-btn { background: none; border: none; cursor: pointer; padding: 8px; }
+        .search-btn svg { width: 22px; height: 22px; stroke: #fff; stroke-width: 2; fill: none; }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex; flex-direction: column; justify-content: flex-end;
+            overflow: hidden;
+        }
+        .hero-placeholder {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, #2a3a4a 0%, #1a2a3a 40%, #0a1a2a 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+        }
+        .hero-placeholder .icon { font-size: 100px; opacity: 0.3; }
+        .hero-placeholder p { font-size: 14px; opacity: 0.4; text-transform: uppercase; letter-spacing: 3px; }
+        .hero-image {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; object-position: center top;
+        }
+        .hero-gradient {
+            position: absolute; bottom: 0; left: 0; right: 0; height: 60%;
+            background: linear-gradient(to top, rgba(10, 22, 40, 0.95) 0%, rgba(10, 22, 40, 0.7) 40%, transparent 100%);
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative; z-index: 10;
+            padding: 0 40px 120px; text-align: center;
+        }
+        .hero-title {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: clamp(48px, 12vw, 100px);
+            font-weight: 400; line-height: 1.05;
+            letter-spacing: 2px; margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        .hero-subtitle { font-size: 16px; opacity: 0.9; }
+        .hero-subtitle a { color: #fff; text-decoration: none; }
+        .hero-subtitle a:hover { text-decoration: underline; }
+
+        /* Nav Arrows */
+        .nav-arrows {
+            position: absolute; bottom: 40px; left: 0; right: 0;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 24px; z-index: 20;
+        }
+        .nav-arrow { background: none; border: none; cursor: pointer; padding: 12px; opacity: 0.8; }
+        .nav-arrow:hover { opacity: 1; }
+        .nav-arrow svg { width: 28px; height: 28px; stroke: #fff; stroke-width: 2; fill: none; }
+        .pagination { display: flex; gap: 12px; }
+        .dot { width: 40px; height: 4px; background: rgba(255,255,255,0.3); border-radius: 2px; cursor: pointer; }
+        .dot.active { background: #fff; }
+
+        /* Agenda */
+        .agenda { background: #0d1f33; padding: 100px 24px; }
+        .agenda-header { text-align: center; margin-bottom: 70px; }
+        .agenda-header h2 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 36px; font-weight: 400; letter-spacing: 4px; margin-bottom: 20px;
+        }
+        .agenda-header p { font-size: 18px; opacity: 0.8; max-width: 600px; margin: 0 auto; }
+        .agenda-grid { max-width: 900px; margin: 0 auto; }
+        .agenda-item {
+            display: flex; gap: 30px;
+            padding: 40px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .agenda-item:last-child { border-bottom: none; }
+        .agenda-num {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 32px; font-weight: 700; color: #bf0a30;
+            flex-shrink: 0; width: 60px;
+        }
+        .agenda-text h3 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 22px; font-weight: 700; margin-bottom: 16px;
+        }
+        .agenda-text p { font-size: 16px; line-height: 1.8; opacity: 0.85; }
+
+        /* About */
+        .about { background: #1a2a3a; padding: 100px 24px; }
+        .about-content { max-width: 1000px; margin: 0 auto; }
+        .about h2 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 36px; font-weight: 400; letter-spacing: 4px;
+            text-align: center; margin-bottom: 60px;
+        }
+        .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; align-items: start; }
+        .about-text p { font-size: 17px; line-height: 1.8; margin-bottom: 20px; opacity: 0.9; }
+        .about-text .lead { font-size: 20px; font-weight: 500; }
+        .about-text .quote {
+            font-family: 'Merriweather', Georgia, serif;
+            font-style: italic; font-size: 18px;
+            border-left: 4px solid #bf0a30; padding-left: 20px; margin-top: 30px;
+        }
+        .about-stats { display: flex; flex-direction: column; gap: 30px; }
+        .stat {
+            background: rgba(255,255,255,0.05);
+            padding: 25px 30px; border-radius: 4px;
+            border-left: 4px solid #bf0a30;
+        }
+        .stat-num {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 36px; font-weight: 700; display: block; margin-bottom: 6px;
+        }
+        .stat-label { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+
+        /* CTA */
+        .cta { background: #bf0a30; padding: 80px 24px; text-align: center; }
+        .cta h2 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 36px; font-weight: 400; letter-spacing: 4px; margin-bottom: 16px;
+        }
+        .cta p { font-size: 18px; opacity: 0.9; margin-bottom: 35px; }
+        .cta-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary, .btn-secondary {
+            padding: 16px 40px; font-size: 14px; font-weight: 600;
+            letter-spacing: 2px; text-decoration: none; border-radius: 4px;
+        }
+        .btn-primary { background: #fff; color: #bf0a30; }
+        .btn-primary:hover { background: #f0f0f0; }
+        .btn-secondary { background: transparent; color: #fff; border: 2px solid #fff; }
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+        /* Footer */
+        .footer { background: #0a1628; padding: 60px 24px 0; }
+        .newsletter { text-align: center; margin-bottom: 50px; }
+        .newsletter h3 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 20px; font-weight: 400; margin-bottom: 24px;
+        }
+        .newsletter-form {
+            display: flex; max-width: 500px; margin: 0 auto 20px;
+            border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; overflow: hidden;
+        }
+        .newsletter-form input {
+            flex: 1; padding: 16px 20px; background: transparent;
+            border: none; color: #fff; font-size: 15px;
+        }
+        .newsletter-form input::placeholder { color: rgba(255,255,255,0.5); }
+        .newsletter-form input:focus { outline: none; }
+        .newsletter-form button {
+            padding: 16px 28px; background: rgba(255,255,255,0.1);
+            border: none; border-left: 1px solid rgba(255,255,255,0.3);
+            color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 1px; cursor: pointer;
+        }
+        .newsletter-form button:hover { background: rgba(255,255,255,0.2); }
+        .text-updates { font-size: 14px; opacity: 0.7; }
+
+        .building { text-align: center; margin-bottom: 50px; }
+        .building svg { width: 280px; height: 140px; opacity: 0.5; }
+
+        .footer-nav { display: flex; justify-content: center; gap: 100px; margin-bottom: 60px; }
+        .footer-col { display: flex; flex-direction: column; gap: 16px; }
+        .footer-col a {
+            color: #fff; text-decoration: none;
+            font-size: 13px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+        }
+        .footer-col a:hover { opacity: 0.7; }
+
+        .footer-bottom {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer-initiatives { display: flex; flex-direction: column; gap: 14px; }
+        .footer-initiatives a {
+            color: #fff; text-decoration: none;
+            font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+        }
+        .footer-initiatives a:hover { opacity: 0.7; }
+        .footer-info { text-align: right; }
+        .footer-brand { margin-bottom: 12px; }
+        .brand-the {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 13px; font-style: italic; margin-right: 8px;
+        }
+        .brand-name {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 16px; font-weight: 700; letter-spacing: 3px;
+        }
+        .footer-info p { font-size: 14px; opacity: 0.8; margin-bottom: 4px; }
+        .social-icons { display: flex; gap: 16px; margin-top: 20px; justify-content: flex-end; }
+        .social-icons a { color: #fff; width: 24px; height: 24px; }
+        .social-icons a:hover { opacity: 0.7; }
+        .social-icons svg { width: 22px; height: 22px; }
+
+        .flag-bar { display: flex; height: 6px; margin-top: 40px; }
+        .flag-red { flex: 1; background: #bf0a30; }
+        .flag-white { flex: 1; background: #fff; }
+        .flag-blue { flex: 1; background: #002868; }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .header { padding: 12px 16px; }
+            .logo-the { font-size: 13px; }
+            .logo-name { font-size: 16px; letter-spacing: 3px; }
+            .hero-content { padding: 0 20px 100px; }
+            .hero-title { font-size: 42px; }
+            .agenda { padding: 60px 20px; }
+            .agenda-header h2 { font-size: 28px; }
+            .agenda-item { flex-direction: column; gap: 16px; }
+            .agenda-num { font-size: 24px; }
+            .agenda-text h3 { font-size: 18px; }
+            .about { padding: 60px 20px; }
+            .about h2 { font-size: 28px; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .cta { padding: 60px 20px; }
+            .cta h2 { font-size: 28px; }
+            .footer-nav { flex-direction: column; gap: 40px; align-items: center; }
+            .footer-col { text-align: center; }
+            .footer-bottom { flex-direction: column; gap: 40px; align-items: center; text-align: center; }
+            .footer-initiatives { align-items: center; }
+            .footer-info { text-align: center; }
+            .social-icons { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <button class="menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="logo">
+                <span class="logo-the">Billy</span>
+                <span class="logo-name">BEVANS</span>
+            </div>
+            <button class="search-btn" aria-label="Search">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <img src="hero.png" alt="Billy Bevans" class="hero-image">
+        <div class="hero-gradient"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">BOSQUE<br>IS BACK</h1>
+            <p class="hero-subtitle">
+                <a href="#agenda">View the platform for accountability, transparency, and real results »</a>
+            </p>
+        </div>
+        <nav class="nav-arrows">
+            <button class="nav-arrow" aria-label="Previous">
+                <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+            <div class="pagination">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <button class="nav-arrow" aria-label="Next">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </nav>
+    </section>
+
+    <!-- Agenda -->
+    <section class="agenda" id="agenda">
+        <div class="agenda-header">
+            <h2>THE BEVANS AGENDA</h2>
+            <p>Eleven priorities for Bosque County — built from years of research, investigation, and listening to the people.</p>
+        </div>
+        <div class="agenda-grid">
+            <div class="agenda-item">
+                <div class="agenda-num">01</div>
+                <div class="agenda-text">
+                    <h3>Corporate Tax Abatement Accountability</h3>
+                    <p>End the era of billion-dollar corporate giveaways with zero oversight. Every tax abatement agreement will include enforceable performance benchmarks, quarterly public reporting, clawback provisions, and independent audits. When Digital Realty promised Dallas $104 million and delivered only $13 million, there were no consequences. When Hood County admitted they "dropped the ball" on monitoring, residents suffered. Not in Bosque County — not on my watch.</p>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-num">02</div>
+                <div class="agenda-text">
+                    <h3>Fix Our Roads — Solve the Gravel Crisis</h3>
+                    <p>For 3-4 years, the county has received zero bids for road gravel, leaving 1,106 miles of roads to deteriorate. Commissioner Hall says equipment and parts are hard to find. Commissioner Townley says "nobody wants to bid it." I've already identified suppliers and solutions that could save taxpayers $400,000+ annually. While others sit in meetings accepting "no bids received," I go out and solve problems.</p>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-num">03</div>
+                <div class="agenda-text">
+                    <h3>Radical Government Transparency</h3>
+                    <p>Citizens shouldn't face $100+ fees just to see how their tax dollars are spent. I've personally been charged excessive fees for basic public records about tax abatements. This stops. I'll implement online publication of all county contracts, abatement agreements, commissioner communications, and spending reports. Every citizen has the right to know what their government is doing with their money.</p>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-num">04</div>
+                <div class="agenda-text">
+                    <h3>Protect Our Agricultural Heritage</h3>
+                    <p>Bosque County's ranching families face a crisis: generational succession challenges, solar farm land conversions, and data centers consuming agricultural land permanently. From 2017-2022, Texas lost 1.8 million acres of ag land. Major suppliers are shifting away from road gravel to concrete rock, leaving our rural infrastructure stranded. I'll fight to keep family farms viable and support local agricultural processing so ranchers don't have to drive 90+ minutes to process their cattle.</p>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-num">05</div>
+                <div class="agenda-text">
+                    <h3>Local Economic Development — Not Corporate Handouts</h3>
+                    <p>Meta got an 80% property tax abatement for 35 years in El Paso — creating just 50-100 jobs at roughly $15 million per job in public subsidy. Meanwhile, Main Street businesses get nothing. Data centers create 20-50 permanent jobs; local businesses create community. I'll redirect economic development focus to support local entrepreneurs, Main Street revitalization, and small business growth. Prioritize the people who live here.</p>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-num">06</div>
+                <div class="agenda-text">
+                    <h3>Responsible Fiscal Management</h3>
+                    <p>Texas is losing over $1 billion annually to data center subsidies — a 600% cost explosion in just 23 months. The Comptroller's database is full of "Not Reported" entries. Nobody's minding the store. Every dollar of Bosque County taxpayer money will be treated with the respect it deserves. Zero-based budgeting, regular performance audits, and public quarterly financial reports. The county budget belongs to the people.</p>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-num">07</div>
+                <div class="agenda-text">
+                    <h3>Citizen Engagement & Voter Education</h3>
+                    <p>Most people don't know that Bosque County doesn't elect all four commissioners at once. Precincts 1 & 3 vote in presidential years; Precincts 2 & 4 vote in gubernatorial years. Changing the majority on Commissioners Court requires winning elections across multiple years. I'll implement regular town halls, precinct meetings, and educational outreach so every citizen understands their government and how to participate. Knowledge is power.</p>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-num">08</div>
+                <div class="agenda-text">
+                    <h3>Real Jobs for Real Texans</h3>
+                    <p>Hold all economic incentive recipients to concrete, verifiable job creation requirements. Digital Realty delivered only 12% of promised investment in Dallas. Oracle got an 85% property tax abatement in Taylor County, then immediately started contesting property valuations to pay even less. If a company promises jobs, they deliver or the abatement is clawed back. Period. Focus on jobs that pay living wages and build community.</p>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-num">09</div>
+                <div class="agenda-text">
+                    <h3>Strengthen Rural Services</h3>
+                    <p>Ensure every corner of Bosque County has access to emergency services, reliable utilities, and modern communications infrastructure. When CyrusOne's 400MW data center comes online, that's enough power for a medium-sized city — drawing from the same grid our families depend on. Rural doesn't mean forgotten. I'll work with state and federal partners to bring resources home and ensure infrastructure growth benefits residents, not just corporations.</p>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-num">10</div>
+                <div class="agenda-text">
+                    <h3>Constitutional Governance</h3>
+                    <p>Follow the law. Period. Texas Tax Code Section 312.207(d) requires specific public notice before approving tax abatements — describing improvements and estimated costs. If proper procedures weren't followed, agreements may be invalid. I'll ensure all county actions comply with Texas statutes, proper public notice requirements, and constitutional procedures. When government operates by the rules, citizens can trust the results.</p>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-num">11</div>
+                <div class="agenda-text">
+                    <h3>Restore the Hopewell Trail</h3>
+                    <p>The 12.5-mile Hopewell Trail along Lake Whitney — running from Lakeside Village through Plowman Creek Park to Kimball Bend — is a hidden gem that's been neglected for years. Opened in 2002 for hikers, bikers, and horseback riders, it now sits overgrown with no trail markers, impossible to follow, and confused with deer paths. This multi-use trail offers stunning views of Lake Whitney and Powelldale Mountain, but the Corps of Engineers has let it deteriorate. I'll work with state and federal partners to restore proper trail maintenance, install signage, clear overgrowth, and make this beautiful resource accessible again for equestrians, families, and outdoor enthusiasts. Bosque County deserves world-class recreation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2>ABOUT BILLY BEVANS</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p class="lead">My family's roots in Central Texas run deep — back to 1903 when the Bevans State Bank opened in Menard and survived the Great Depression through honest dealing and community trust.</p>
+                    <p>I operate Bevans Real Estate right here in Clifton, with over 14 years navigating Texas property law, county records, and government systems. I know how the machinery of local government works — and where it's broken.</p>
+                    <p>Before real estate, I worked in commodity brokerage, construction, software engineering, and hospitality management. I've built things, sold things, and solved problems across industries. That's what I'll bring to Commissioners Court: private sector problem-solving, not government excuses.</p>
+                    <p>While others talked about the gravel crisis, I identified suppliers. While others accepted "Not Reported" in public databases, I filed information requests. While others rubber-stamped billion-dollar abatements, I read the Comptroller documents and asked hard questions.</p>
+                    <p class="quote">"You don't need a title to serve your community — but you do need leaders who will fight for you."</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat">
+                        <span class="stat-num">14+</span>
+                        <span class="stat-label">Years in Texas Real Estate</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">1903</span>
+                        <span class="stat-label">Family Roots in Central Texas</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">1,106</span>
+                        <span class="stat-label">Miles of County Roads</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">$1B+</span>
+                        <span class="stat-label">In Tax Abatements Investigated</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="volunteer">
+        <h2>JOIN THE MOVEMENT</h2>
+        <p>Changing Commissioners Court takes a multi-year strategy. Precinct 1 votes in 2028. The time to build is now.</p>
+        <div class="cta-buttons">
+            <a href="#footer" class="btn-primary">VOLUNTEER</a>
+            <a href="#footer" class="btn-secondary">DONATE</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="newsletter">
+            <h3>Subscribe to campaign updates</h3>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email" aria-label="Email">
+                <button type="submit">SIGN UP</button>
+            </form>
+            <p class="text-updates">📱 Text BEVANS to 55555 to receive updates</p>
+        </div>
+        <div class="building">
+            <svg viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="195" y="5" width="2" height="30" fill="#4a5568"/>
+                <rect x="197" y="7" width="16" height="10" fill="#bf0a30"/>
+                <path d="M180 55 L200 35 L220 55" stroke="#4a5568" stroke-width="1.5"/>
+                <rect x="185" y="55" width="30" height="12" stroke="#4a5568" stroke-width="1"/>
+                <path d="M120 67 L200 50 L280 67" stroke="#4a5568" stroke-width="1.5"/>
+                <line x1="140" y1="67" x2="140" y2="120" stroke="#4a5568" stroke-width="2"/>
+                <line x1="165" y1="67" x2="165" y2="120" stroke="#4a5568" stroke-width="2"/>
+                <line x1="190" y1="67" x2="190" y2="120" stroke="#4a5568" stroke-width="2"/>
+                <line x1="210" y1="67" x2="210" y2="120" stroke="#4a5568" stroke-width="2"/>
+                <line x1="235" y1="67" x2="235" y2="120" stroke="#4a5568" stroke-width="2"/>
+                <line x1="260" y1="67" x2="260" y2="120" stroke="#4a5568" stroke-width="2"/>
+                <rect x="120" y="120" width="160" height="6" stroke="#4a5568" stroke-width="1"/>
+                <rect x="115" y="126" width="170" height="5" stroke="#4a5568" stroke-width="1"/>
+                <line x1="105" y1="138" x2="295" y2="138" stroke="#4a5568" stroke-width="0.75"/>
+                <line x1="100" y1="144" x2="300" y2="144" stroke="#4a5568" stroke-width="0.75"/>
+                <line x1="95" y1="150" x2="305" y2="150" stroke="#4a5568" stroke-width="0.75"/>
+                <rect x="148" y="80" width="10" height="16" stroke="#4a5568" stroke-width="0.75"/>
+                <rect x="172" y="80" width="10" height="16" stroke="#4a5568" stroke-width="0.75"/>
+                <rect x="218" y="80" width="10" height="16" stroke="#4a5568" stroke-width="0.75"/>
+                <rect x="242" y="80" width="10" height="16" stroke="#4a5568" stroke-width="0.75"/>
+                <rect x="190" y="95" width="20" height="25" stroke="#4a5568" stroke-width="1"/>
+            </svg>
+        </div>
+        <div class="footer-nav">
+            <div class="footer-col">
+                <a href="#agenda">AGENDA</a>
+                <a href="#">CONTACT</a>
+                <a href="#volunteer">VOLUNTEER</a>
+                <a href="#">EVENTS</a>
+                <a href="#">STAY INFORMED</a>
+            </div>
+            <div class="footer-col">
+                <a href="#">NEWS</a>
+                <a href="#">GALLERY</a>
+                <a href="#">ENDORSEMENTS</a>
+                <a href="#">DONATE</a>
+                <a href="#about">ABOUT BILLY</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-initiatives">
+                <a href="#">ACCOUNTABILITY</a>
+                <a href="#">FIX OUR ROADS</a>
+                <a href="#">TRANSPARENCY</a>
+                <a href="#">AGRICULTURE</a>
+                <a href="#">LOCAL BUSINESS</a>
+            </div>
+            <div class="footer-info">
+                <div class="footer-brand">
+                    <span class="brand-the">Billy</span>
+                    <span class="brand-name">BEVANS</span>
+                </div>
+                <p>397 Highway 22</p>
+                <p>Clifton, TX 76634</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                    <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                    <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="flag-bar">
+            <div class="flag-red"></div>
+            <div class="flag-white"></div>
+            <div class="flag-blue"></div>
+        </div>
+    </footer>
+</body>
+</html>

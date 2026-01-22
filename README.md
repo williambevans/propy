@@ -1,170 +1,62 @@
-# 🏠 Propy: Blockchain-Powered Real Estate Platform
+# Billy Bevans for Bosque County Commissioner - Precinct 1
 
-![Propy Logo](https://propy.com/wp-content/uploads/2020/12/logo.svg)
+Campaign website for Billy Bevans, candidate for Bosque County Commissioner, Precinct 1.
 
-> A comprehensive overview of Propy – the pioneer in blockchain real estate transactions, title & escrow, and NFT property transfers.
+## About
 
----
+This is the official campaign website for Billy Bevans' 2028 run for Bosque County Commissioner, Precinct 1. The site highlights the Bevans Agenda — eleven priorities built from years of research, investigation, and listening to the people of Bosque County.
 
-## 📌 Overview
+## The Bevans Agenda
 
-**Propy** is a Silicon Valley-based real estate technology company founded in 2016, focused on modernizing the way property is bought, sold, and recorded through blockchain technology. With over $4B in transactions processed, Propy offers smart contracts, crypto/NFT property transfers, and digital title & escrow services.
+1. **Corporate Tax Abatement Accountability** - End billion-dollar corporate giveaways with zero oversight
+2. **Fix Our Roads — Solve the Gravel Crisis** - Address the 3-4 year gravel shortage affecting 1,106 miles of county roads
+3. **Radical Government Transparency** - Implement online publication of all county contracts and spending reports
+4. **Protect Our Agricultural Heritage** - Keep family farms viable and support local agricultural processing
+5. **Local Economic Development** - Support local entrepreneurs and Main Street businesses
+6. **Responsible Fiscal Management** - Zero-based budgeting and quarterly financial reports
+7. **Citizen Engagement & Voter Education** - Regular town halls and educational outreach
+8. **Real Jobs for Real Texans** - Hold economic incentive recipients to concrete job creation requirements
+9. **Strengthen Rural Services** - Ensure access to emergency services and modern infrastructure
+10. **Constitutional Governance** - Ensure all county actions comply with Texas statutes
+11. **Restore the Hopewell Trail** - Restore the 12.5-mile multi-use trail along Lake Whitney
 
----
+## GitHub Pages Setup
 
-## 📚 Table of Contents
+This site is configured for GitHub Pages. To deploy:
 
-- [Mission](#-mission)
-- [Milestones](#-milestones)
-- [Business Model](#-business-model)
-- [Key Products](#-key-products)
-- [Funding](#-funding)
-- [Leadership](#-leadership)
-- [Partners](#-partners)
-- [Regulatory Overview](#-regulatory-overview)
-- [Global Reach](#-global-reach)
-- [Competitors](#-competitors)
-- [Resources](#-resources)
+1. Go to repository Settings
+2. Navigate to Pages section
+3. Under "Source", select the branch: `claude/bevans-campaign-site-g2VoJ`
+4. Select "/ (root)" as the folder
+5. Click Save
 
----
+The site will be available at: `https://[username].github.io/propy/`
 
-## 🎯 Mission
+## Adding a Hero Image
 
-> To automate and secure global real estate transactions using smart contracts and blockchain – enabling faster closings, reducing fraud, and creating a paperless process for agents, buyers, and governments.
+To add a custom hero image:
 
----
+1. Create or obtain a high-quality photo (recommended: 1920x1080px or larger)
+2. Save it as `hero.png` in the root directory
+3. Commit and push the image
 
-## 🗓 Milestones
+The site currently displays a gradient placeholder if no hero image is present.
 
-| Year | Milestone |
-|------|-----------|
-| 2017 | First real estate blockchain transaction (Kiev, Ukraine) |
-| 2017 | $15M ICO of PRO token |
-| 2018 | First EU blockchain sale (Spain); Vermont deed pilot |
-| 2019 | Selected for NAR's REACH program |
-| 2021 | First NFT real estate auction (Kyiv apartment); WEF Tech Pioneer |
-| 2022 | First U.S. NFT sale (Florida) |
-| 2023 | Propy Title launched in AZ, CO, FL |
-| 2024 | Expansion of Propy AI for title automation |
+## Local Development
 
----
+To view the site locally:
 
-## 💼 Business Model
+1. Clone the repository
+2. Open `index.html` in a web browser
+3. Or use a local server: `python -m http.server 8000`
 
-- **SaaS Licenses**: For real estate professionals using Propy's transaction management tools.
-- **Title & Escrow Fees**: Licensed services in select states.
-- **NFT Commission**: Fees on NFT property sales.
-- **Blockchain Registry API**: Optional integrations for governments and enterprises.
+## Contact
 
----
-
-## 🛠 Key Products
-
-| Product | Description |
-|--------|-------------|
-| **Transaction Platform** | Offer/contract handling, digital signatures, documents, messaging |
-| **Propy Title & Escrow** | Licensed digital closing services with blockchain recording |
-| **NFT Marketplace** | Tokenized property auctions; real-world deed backed NFTs |
-| **Propy Registry** | Immutable blockchain deed registry (gov/commercial) |
-| **Crypto Closings** | USD, BTC, ETH, and stablecoin support for purchase |
-| **PropyKeys** | NFT membership program for early adopters and property governance |
+Billy Bevans
+397 Highway 22
+Clifton, TX 76634
 
 ---
 
-## 💰 Funding
-
-| Date | Round | Amount | Investors |
-|------|-------|--------|-----------|
-| 2017 | ICO | ~$15M | PRO token sale (global) |
-| 2019 | Seed | Undisclosed | Second Century Ventures (NAR) |
-| 2020 | Seed Extension | $1.2M | Tim Draper, Michael Arrington |
-| 2022 | Series A | $1.5M | Not disclosed |
-
----
-
-## 👥 Leadership
-
-| Name | Role |
-|------|------|
-| **Natalia Karayaneva** | Co-founder & CEO |
-| **Denitza Tyufekchieva** | Co-founder & VP BD |
-| **Maria Angelova** | CFO |
-| **Anna Atencio** | CEO of Propy Title |
-| **Eric Cruz** | VP of Sales (Title) |
-
-> Advisors: Tim Draper, Michael Arrington, Daniel Kottke, Barry Enderwick
-
----
-
-## 🤝 Partners
-
-- **NAR / REACH** – Strategic investment + network access
-- **Abra** – Crypto collateralized real estate loans
-- **Dubai MENA JV** – Middle East real estate digitization
-- **City of South Burlington, VT** – U.S. blockchain deed pilot
-- **Florida, Arizona, Colorado** – Licensed title agency markets
-
----
-
-## ⚖ Regulatory Overview
-
-- Licensed title/escrow services in FL, AZ, CO
-- KYC/AML enforced on crypto transactions
-- Blockchain records complement but don’t replace county records
-- NFTs structured as LLC membership transfers for compliance
-- GDPR & data protection compliant
-
----
-
-## 🌍 Global Reach
-
-| Region | Notes |
-|--------|-------|
-| 🇺🇸 USA | Main market: Title & Escrow, NFT deals, REACH partner |
-| 🇪🇺 EU | Spain, Ukraine, UK test cases, global buyer reach |
-| 🇦🇪 MENA | Propy MENA JV in Dubai with land department interest |
-| 🌐 China & Asia | Early partner with Leju; buyer-side portal |
-
----
-
-## ⚔️ Competitors
-
-| Segment | Competitors |
-|---------|-------------|
-| Transaction Software | Dotloop, DocuSign Rooms, SkySlope |
-| Digital Closings | Qualia, Endpoint, Notarize, Doma |
-| NFT Marketplaces | Roofstock onChain |
-| Blockchain Title | Ubitquity, Medici Land |
-| Tokenized RE | RealT, FINEXITY, Propchain |
-
-> **Propy's Edge**: Full-stack solution + regulatory compliance + first-mover trust
-
----
-
-## 📦 PRO Token
-
-- ERC-20 token issued in 2017
-- Used for:
-  - Referral rewards
-  - Transaction discounts
-  - Future governance potential
-- Markets: Uniswap, Bitrue, CoinMarketCap (symbol: PRO)
-
----
-
-## 🔗 Resources
-
-- 🌐 [Official Website](https://propy.com)
-- 💡 [Propy Academy](https://propy.com/browse/academy)
-- 📖 [Whitepaper](https://propy.com/documents/whitepaper.pdf)
-- 📰 [Blog](https://propy.com/browse/news)
-- 🐦 [Twitter/X](https://twitter.com/PropyInc)
-- 🎥 [YouTube Channel](https://www.youtube.com/@PropyInc)
-- 🏢 [Crunchbase](https://www.crunchbase.com/organization/propy)
-
----
-
-## 📄 License
-
-This repository is for educational and research purposes only. Not affiliated with or endorsed by Propy, Inc.
+**Paid for by the Bevans for Commissioner campaign**
 
